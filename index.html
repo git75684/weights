@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the browser blocks this page from contacting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%230b8a6f' stroke-width='4' stroke-linecap='round' d='M3 13v6M9 7v18M9 16h14M23 7v18M29 13v6'/%3E%3C/svg%3E">
+<title>Weight converter</title>
+<style>
+:root { color-scheme: light dark; --bg:#f5f6f4; --card:#fff; --ink:#1c2321; --soft:#5a6662; --line:#d5dad7; --accent:#0b6b57; --on:#fff; --bad:#a32a1c; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141917; --card:#1e2523; --ink:#e8edeb; --soft:#a3b0ab; --line:#35403c; --accent:#5cc9ae; --on:#10201b; --bad:#ff9d8f; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1.0625rem/1.5 system-ui, sans-serif; }
+main { max-width:36rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h1 { font-size:1.6rem; margin:0 0 1rem; }
+h2 { font-size:1rem; margin:1.75rem 0 .5rem; color:var(--soft); }
+label, legend { font-weight:600; }
+input, select, button { font:inherit; color:inherit; min-height:2.75rem; border:1px solid var(--line); border-radius:.5rem; background:var(--card); padding:.4rem .75rem; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+button { cursor:pointer; }
+.hint { color:var(--soft); font-size:.925rem; margin:.4rem 0 0; }
+.error { color:var(--bad); }
+
+.entry { display:flex; gap:.5rem; margin-top:.35rem; }
+.entry { flex-wrap:wrap; }
+.entry [hidden] { display:none !important; }
+#weight { flex:1; min-width:0; font-size:1.4rem; }
+#imperial { flex:1 1 17rem; display:flex; gap:.6rem; }
+#imperial label { flex:1; min-width:0; display:flex; align-items:center; gap:.35rem; font-weight:400; color:var(--soft); }
+#imperial input { flex:1; width:0; min-width:0; font-size:1.4rem; color:var(--ink); }
+dl { margin:0; background:var(--card); border:1px solid var(--line); border-radius:.6rem; }
+dl div { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.3rem .4rem .3rem 1rem; }
+dl div + div { border-top:1px solid var(--line); }
+dt { color:var(--soft); }
+dd { margin:0; }
+dd button { border-color:transparent; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; }
+dd button:hover { border-color:var(--line); }
+
+.scene { display:block; width:100%; height:auto; margin:0 0 1.25rem; --skin:#e9b08c; --hair:#6b3f2a; --red:#d9533f; --gold:#e0a83a; --iron:#66736f; --cat:#e8964a; --dark:#2b2320; }
+.scene .line { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+</head>
+<body>
+<main>
+<h1>Weight converter</h1>
+<!-- only decoration, so screen readers skip it -->
+<svg class="scene" viewBox="0 0 360 146" aria-hidden="true" focusable="false">
+  <path class="line" stroke="var(--line)" stroke-width="3" d="M6 141H354"/>
+
+  <!-- balance scales, where a feather outweighs a kilogram -->
+  <g>
+    <path fill="var(--gold)" d="M36 140q2-10 22-10t22 10z"/>
+    <path class="line" stroke="var(--gold)" stroke-width="5" d="M58 132V60M24 72L92 48"/>
+    <circle cx="58" cy="60" r="5.5" fill="var(--red)"/>
+    <path class="line" stroke="var(--soft)" stroke-width="1.5" d="M8 108L24 72L40 108M76 84L92 48L108 84"/>
+    <path fill="var(--gold)" d="M5 107h38q-4 11-19 11t-19-11zM73 83h38q-4 11-19 11t-19-11z"/>
+    <path fill="#6fb7e6" d="M13 103C9 88 20 72 42 68C43 76 41 82 38 87L32 87L35 91C32 95 29 98 26 100L21 98L22 102Q17 104 13 103z"/>
+    <path class="line" stroke="#2f6f9f" stroke-width="1.5" d="M8 107Q20 96 36 75"/>
+    <path fill="var(--iron)" d="M83 83l3-15h12l3 15z"/>
+    <circle class="line" cx="92" cy="65" r="3.5" stroke="var(--iron)" stroke-width="2.5"/>
+    <text x="92" y="80" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">kg</text>
+  </g>
+
+  <!-- weightlifter -->
+  <g>
+    <path class="line" stroke="var(--skin)" stroke-width="10" d="M165 84L151 58V30M195 84L209 58V30M171 112L160 124V134M189 112L200 124V134"/>
+    <path class="line" stroke="var(--soft)" stroke-width="8" d="M161 137H153M199 137H207"/>
+    <path fill="var(--skin)" d="M160 80q20-8 40 0l-6 24h-28z"/>
+    <path fill="var(--red)" d="M168 77l4 9q8 5 16 0l4-9l5 2l-4 24l4 15l-13 3l-4-7l-4 7l-13-3l4-15l-4-24z"/>
+    <path fill="var(--gold)" d="M166 99h28v6h-28z"/>
+    <circle cx="180" cy="60" r="14" fill="var(--skin)"/>
+    <path fill="var(--hair)" d="M166 58q1-13 14-13t14 13q-14-7-28 0z"/>
+    <path class="line" stroke="var(--dark)" stroke-width="1.8" d="M172 58l4 2l-4 2M188 58l-4 2l4 2"/>
+    <path fill="var(--hair)" d="M180 65q-5-3-8 1q-2 2-4 0q1 6 7 5q4-1 5-3q1 2 5 3q6 1 7-5q-2 2-4 0q-3-4-8-1z"/>
+    <path class="line" stroke="var(--iron)" stroke-width="4" d="M112 28H248"/>
+    <g fill="var(--accent)"><rect x="124" y="6" width="9" height="44" rx="3"/><rect x="227" y="6" width="9" height="44" rx="3"/></g>
+    <g fill="var(--red)"><rect x="115" y="13" width="7" height="30" rx="3"/><rect x="238" y="13" width="7" height="30" rx="3"/></g>
+    <g fill="var(--skin)"><circle cx="151" cy="28" r="6.5"/><circle cx="209" cy="28" r="6.5"/></g>
+    <path fill="#5fb4e0" d="M218 66q5 7 0 9q-5-2 0-9zM143 68q5 7 0 9q-5-2 0-9z"/>
+  </g>
+
+  <!-- a cat on the bathroom scales -->
+  <g>
+    <path class="line" stroke="var(--cat)" stroke-width="8" d="M325 112Q346 110 341 88"/>
+    <path fill="var(--cat)" d="M268 122q-3-42 32-42t32 42z"/>
+    <path fill="#fbe3c8" d="M284 122q-1-20 16-20t16 20z"/>
+    <path fill="var(--cat)" d="M281 74l1-22l12 9h12l12-9l1 22q0 18-19 18t-19-18z"/>
+    <path class="line" stroke="var(--dark)" stroke-width="1.8" d="M288 73q3-4 6 0M306 73q3-4 6 0M296 81q2 3 4 0q2 3 4 0"/>
+    <path class="line" stroke="var(--soft)" stroke-width="1.8" d="M284 79l-9-2M284 83l-9 2M316 79l9-2M316 83l9 2"/>
+    <path fill="var(--red)" d="M297.5 77h5l-2.5 3z"/>
+    <rect x="258" y="121" width="84" height="19" rx="6" fill="var(--iron)"/>
+    <path fill="#fff" d="M284 138a16 14 0 0 1 32 0z"/>
+    <path class="line" stroke="var(--red)" stroke-width="2" d="M300 137L310 130"/>
+  </g>
+</svg>
+<label for="weight" id="title">Weight</label>
+<div class="entry">
+  <input id="weight" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="message" autofocus>
+  <div id="imperial" role="group" aria-labelledby="title" aria-describedby="message" hidden>
+    <label><input id="stone" inputmode="decimal" autocomplete="off" aria-label="Stone">st</label>
+    <label><input id="pounds" inputmode="decimal" autocomplete="off" aria-label="Pounds">lb</label>
+    <label><input id="ounces" inputmode="decimal" autocomplete="off" aria-label="Ounces">oz</label>
+  </div>
+  <select id="unit" aria-label="Unit, if none is typed">
+    <option value="kg">kg</option><option value="st">stone</option><option value="lb">lb</option><option value="oz">oz</option><option value="g">g</option>
+    <option value="imperial">st, lb, oz</option>
+  </select>
+</div>
+<p class="hint" id="message" role="status"></p>
+<div id="results" hidden>
+  <h2>Everyday</h2><dl id="everyday"></dl>
+  <h2>Others</h2><dl id="others"></dl>
+  <p class="hint" id="copied" role="status">Tap a result to copy it.</p>
+</div>
+</main>
+<script>
+'use strict';
+const HINT = 'For example 82.5, 82.5kg, 11st 4 or 11st 4lb 8oz.';
+//exact by definition: one pound is 0.45359237 kg.  Everything is in grams
+const LB = 453.59237;
+const UNITS = { g: 1, kg: 1000, t: 1e6, oz: LB / 16, lb: LB, st: 14 * LB, cwt: 112 * LB };
+const NAMES = {
+  g: 'g gram grams gramme grammes', kg: 'kg kgs kilo kilos kilogram kilograms kilogramme kilogrammes',
+  t: 't tonne tonnes', oz: 'oz ozs ounce ounces', lb: 'lb lbs pound pounds',
+  st: 'st sts stone stones', cwt: 'cwt hundredweight',
+};
+const UNIT_FOR = new Map(Object.entries(NAMES).flatMap(([unit, names]) => names.split(' ').map(n => [n, unit])));
+const NEXT = { st: 'lb', lb: 'oz' };  //what a bare number means after these, as in "11st 4"
+
+const number = '(?:\\d{1,3}(?:,\\d{3})+(?!\\d)|\\d+)(?:\\.\\d+)?|\\.\\d+';
+
+//returns grams, or throws an Error to show to the user
+function parse(text, unit) {
+  const rest = text.trim().toLowerCase();
+  if (!new RegExp(`^(?:(?:${number})\\s*[a-z]*[\\s.]*(?:(?:and|&|\\+)\\s*)?)+$`).test(rest)) throw new Error(`Can't read that. ${HINT}`);
+  const parts = [...rest.matchAll(new RegExp(`(${number})\\s*([a-z]*)`, 'g'))];
+  let grams = 0, last = null;
+  const seen = new Set();
+  for (const [, digits, rawName] of parts) {
+    const name = rawName === 'and' ? '' : rawName;
+    const found = name ? UNIT_FOR.get(name) : last ? NEXT[last] : parts.length === 1 ? unit : null;
+    if (name && !found) throw new Error(`Don't know the unit "${name}". ${HINT}`);
+    if (!found) throw new Error(`Add a unit to each number. ${HINT}`);
+    if (seen.has(found)) throw new Error(`There are two amounts in ${found}.`);
+    seen.add(found);
+    grams += Number(digits.replaceAll(',', '')) * UNITS[found];
+    last = found;
+  }
+  if (!Number.isFinite(grams) || grams > 1e12) throw new Error('That is too heavy for this page.');
+  return grams;
+}
+
+//at most this many decimals, but keep small amounts readable
+function show(value, decimals) {
+  if (value !== 0 && value < 10 ** -decimals) return value.toLocaleString('en-GB', { maximumSignificantDigits: 3 });
+  return value.toLocaleString('en-GB', { maximumFractionDigits: decimals });
+}
+
+//split after rounding, so 13.99 lb becomes 1 st 0 lb and never "14 lb"
+function split(grams, names, sizes, decimals) {
+  const scale = 10 ** decimals;
+  let left = Math.round(grams / UNITS[names.at(-1)] * scale);
+  return names.map((name, i) => {
+    const size = sizes[i] * scale;
+    const amount = i === names.length - 1 ? left / scale : Math.floor(left / size);
+    left -= amount * size;
+    return `${show(amount, decimals)} ${name}`;
+  }).join(' ');
+}
+
+const EVERYDAY = [
+  ['Kilograms', g => `${show(g / UNITS.kg, 2)} kg`],
+  ['Stone and pounds', g => split(g, ['st', 'lb'], [14, 1], 1)],
+  ['Stone, pounds and ounces', g => split(g, ['st', 'lb', 'oz'], [224, 16, 1], 0)],
+  ['Pounds', g => `${show(g / UNITS.lb, 2)} lb`],
+  ['Pounds and ounces', g => split(g, ['lb', 'oz'], [16, 1], 0)],
+];
+const OTHERS = [
+  ['Stone', g => `${show(g / UNITS.st, 3)} st`],
+  ['Grams', g => `${show(g, 1)} g`],
+  ['Ounces', g => `${show(g / UNITS.oz, 1)} oz`],
+  ['Hundredweight (UK)', g => `${show(g / UNITS.cwt, 3)} cwt`],
+  ['Tonnes (metric)', g => `${show(g / UNITS.t, 4)} t`],
+  ['Tons (UK)', g => `${show(g / (2240 * LB), 4)} tons`],
+  ['Tons (US)', g => `${show(g / (2000 * LB), 4)} tons`],
+];
+
+//navigator.clipboard only exists on https pages, so fall back to the older way
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* try the older way */ }
+  const box = document.createElement('textarea');
+  const before = document.activeElement;
+  box.value = text;
+  box.style.cssText = 'position:fixed;opacity:0';
+  document.body.append(box);
+  box.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { /* reported below */ }
+  box.remove();
+  if (before) before.focus();
+  return ok;
+}
+
+const $ = id => document.getElementById(id);
+
+function fill(list, rows, grams) {
+  list.replaceChildren(...rows.map(([name, format]) => {
+    const row = document.createElement('div'), term = document.createElement('dt');
+    const value = document.createElement('dd'), button = document.createElement('button');
+    term.textContent = name;
+    button.type = 'button';
+    button.textContent = format(grams);
+    button.setAttribute('aria-label', `Copy ${button.textContent}`);
+    button.onclick = async () => {
+      const ok = await copyText(button.textContent);
+      $('copied').textContent = ok ? `Copied ${button.textContent}` : "Couldn't copy. Select the text instead.";
+    };
+    value.append(button);
+    row.append(term, value);
+    return row;
+  }));
+}
+
+const BOXES = [['stone', 'st'], ['pounds', 'lb'], ['ounces', 'oz']];
+
+//the three boxes as one piece of text, such as "11st 4lb".  Empty boxes are left out
+function boxesText() {
+  return BOXES.map(([id, unit]) => [$(id).value.trim(), unit]).filter(([value]) => value).map(([value, unit]) => {
+    if (!new RegExp(`^(?:${number})$`).test(value)) throw new Error('Type only a number in each box.');
+    return value + unit;
+  }).join(' ');
+}
+
+//carry the weight over when changing to or from the three boxes.  Anything unreadable is left alone
+let lastUnit = $('unit').value;
+function changeUnit() {
+  const unit = $('unit').value;
+  try {
+    if (unit === 'imperial' && lastUnit !== 'imperial') {
+      const text = $('weight').value;
+      const amounts = text.trim() ? split(parse(text, lastUnit), ['st', 'lb', 'oz'], [224, 16, 1], 2).split(' ') : [];
+      BOXES.forEach(([id], i) => { $(id).value = amounts[i * 2] ?? ''; });
+    } else if (unit !== 'imperial' && lastUnit === 'imperial') {
+      $('weight').value = boxesText();
+    }
+  } catch (e) { /* nothing sensible to carry over */ }
+  lastUnit = unit;
+  update();
+}
+
+function update() {
+  const imperial = $('unit').value === 'imperial';
+  $('weight').hidden = imperial;
+  $('imperial').hidden = !imperial;
+  $('title').htmlFor = imperial ? 'stone' : 'weight';
+  let grams = null, message = imperial ? 'Fill in any of the boxes.' : HINT, bad = false;
+  try {
+    const text = imperial ? boxesText() : $('weight').value;
+    if (text.trim()) grams = parse(text, $('unit').value);
+  } catch (e) { message = e.message; bad = true; }
+  $('message').textContent = message;
+  $('message').classList.toggle('error', bad);
+  for (const id of ['weight', 'stone', 'pounds', 'ounces']) $(id).setAttribute('aria-invalid', bad);
+  $('results').hidden = grams === null;
+  if (grams === null) return;
+  $('copied').textContent = 'Tap a result to copy it.';
+  fill($('everyday'), EVERYDAY, grams);
+  fill($('others'), OTHERS, grams);
+}
+for (const id of ['weight', 'stone', 'pounds', 'ounces']) $(id).oninput = update;
+$('unit').onchange = changeUnit;
+update();
+</script>
+</body>
+</html>
